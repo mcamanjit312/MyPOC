@@ -1,0 +1,52 @@
+server:
+  port: 8085
+  servlet:
+    session:
+      timeout: 600s
+
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.jdbc.JdbcTemplateAutoConfiguration
+  
+  sql:
+    init:
+      mode: never
+  
+  mvc:
+    async:
+      request-timeout: 300000
+
+# Ollama Configuration
+ollama:
+  base-url: http://localhost:11434
+  model:
+    name: qwen2.5:3b
+
+# Sterling OMS API Configuration
+sterling:
+  oms:
+    base-url: http://10.34.31.32:9080/smcfs/restapi/invoke/getOrderList
+    username: 
+    password:
+
+# Agent memory configuration
+agent:
+  memory:
+    max-messages: 20
+
+# Cache Configuration
+cache:
+  order:
+    ttl: 60
+    max-size: 100
+
+# Logging
+logging:
+  level:
+    com.sterling: DEBUG
+    dev.langchain4j: INFO
+database:
+  enabled: false

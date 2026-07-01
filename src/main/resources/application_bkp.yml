@@ -1,0 +1,80 @@
+server:
+  port: 8085
+  servlet:
+    session:
+      timeout: 600s
+
+spring:
+  mvc:
+    async:
+      request-timeout: 300000  # 5 min
+
+# ── Ollama ────────────────────────────────────────────────────────────────────
+ollama:
+  base-url: http://localhost:11434
+  model:
+    name: qwen2.5:3b            # best tool-calling accuracy at 3B size
+
+# ── Sterling OMS ──────────────────────────────────────────────────────────────
+sterling:
+  oms:
+    base-url: http://10.11.58.46:9080/smcfs/restapi/executeFlow #http://10.34.31.101:9080/smcfs/restapi/invoke #
+    username:                   # add if Sterling requires Basic Auth
+    password:
+
+# ── Hybris API (for order lookup) ────────────────────────────────────────────
+hybris:
+  api:
+  url: http://hybris-api.example.com  # Configure actual Hybris API endpoint
+
+# ── OrderService/APIM ─────────────────────────────────────────────────────────
+orderservice:
+  api:
+  url: http://orderservice-api.example.com  # Configure actual OrderService endpoint
+
+
+# ── Agent memory ──────────────────────────────────────────────────────────────
+agent:
+  memory:
+    max-messages: 20
+
+# ── Cache Configuration ──────────────────────────────────────────────────────
+cache:
+  order:
+    ttl: 1200
+    max-size: 100
+
+# ── Workflow Configuration ───────────────────────────────────────────────────
+workflow:
+  execution:
+    timeout: 300
+    max-retries: 3
+
+# ── Agents Configuration ─────────────────────────────────────────────────────
+agents:
+  planner:
+    enabled: true
+  executor:
+    enabled: true
+  supervisor:
+    enabled: true
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.sterling: DEBUG
+    dev.langchain4j: INFO
+
+# application.yml - Add database configuration for inventory checks
+spring:
+  datasource:
+  sterling:
+  url: jdbc:db2://10.34.31.68:50000/sterdb
+  driver-class-name: com.ibm.db2.jcc.DB2Driver
+  username: sterling
+  password: sterling
+
+hikari: 
+   maximum-pool-size: 10
+   minimum-idle: 2
+   connection-timeout: 30000	
